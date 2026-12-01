@@ -1,9 +1,21 @@
 # AdventOfCode
 
 <details>
-  
+
+  <summary> 2026 </summary>
+
+  ### Solutions
+  1.[Dusty Shed](./AdventOfCode/Aoc2026/Day01.cs#solution)
+</details>
+
+
+<details>
+
   <summary>2024</summary>
- 
+
+
+
+
   ### Solution
   1.[Historian Hysteria](./AdventOfCode/Aoc2024/Day01.cs#solution)
 
