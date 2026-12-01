@@ -21,7 +21,7 @@ public static class Day16
             if (result.i >= Matrix.GetLength(0) || result.j >= Matrix.GetLength(1) || result.i < 0 ||
                 result.j < 0) continue;
 
-            var character = Matrix.GetELementAt(result);
+            var character = Matrix.GetElementAt(result);
             if (character == '.' || (character == '-' && ((c.di, c.dj) == Left || (c.di, c.dj) == Right)) ||
                 (character == '|' && ((c.di, c.dj) == Up || (c.di, c.dj) == Down)))
             {

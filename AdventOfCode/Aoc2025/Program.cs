@@ -29,8 +29,9 @@ using Aoc2025;
 // Console.WriteLine(Day10.MinimalPresses());
 // Console.WriteLine(Day10.MinimalPresses(false));
 
-Console.WriteLine(Day11.Paths());
-Console.WriteLine(Day11.Paths(false));
+// Console.WriteLine(Day11.Paths());
+// Console.WriteLine(Day11.Paths(false));
 
+Console.WriteLine(Day12.Parse());
 
 

@@ -14,7 +14,7 @@ public static class Day18
         
         return directions
             .Select(direction => current.Add(direction))
-            .Where(position => Map.InBounds(position) && Map.GetELementAt(position) != '#')
+            .Where(position => Map.InBounds(position) && Map.GetElementAt(position) != '#')
             .ToList();
     }
 

@@ -32,24 +32,24 @@ public static class Day10
         while (queue.Any()) // flood fill with bfs
         {
             var (x,y) = queue.Dequeue();
-            var curr = Matrix.GetELementAt((x,y));
-            if (y > 0 && MoveUp(curr) && ReceiveUp(Matrix.GetELementAt((x, y - 1))) && !seen.Contains((x, y -1)))
+            var curr = Matrix.GetElementAt((x,y));
+            if (y > 0 && MoveUp(curr) && ReceiveUp(Matrix.GetElementAt((x, y - 1))) && !seen.Contains((x, y -1)))
             {
                 seen.Add((x, y -1));
                 queue.Enqueue((x, y  - 1));
             }
-            if (y < Matrix.GetLength(1) && MoveDown(curr) && ReceiveDown(Matrix.GetELementAt((x, y + 1))) && !seen.Contains((x, y + 1)))
+            if (y < Matrix.GetLength(1) && MoveDown(curr) && ReceiveDown(Matrix.GetElementAt((x, y + 1))) && !seen.Contains((x, y + 1)))
             {
                 seen.Add((x, y + 1));
                 queue.Enqueue((x, y  + 1));
             }
             
-            if (x > 0 && MoveLeft(curr) && ReceiveLeft(Matrix.GetELementAt((x-1, y ))) && !seen.Contains((x - 1, y)))
+            if (x > 0 && MoveLeft(curr) && ReceiveLeft(Matrix.GetElementAt((x-1, y ))) && !seen.Contains((x - 1, y)))
             {
                 seen.Add((x - 1, y));
                 queue.Enqueue((x - 1, y));
             }
-            if (x < Matrix.GetLength(0) && MoveRight(curr) && ReceiveRight(Matrix.GetELementAt((x+1, y ))) && !seen.Contains((x + 1, y)))
+            if (x < Matrix.GetLength(0) && MoveRight(curr) && ReceiveRight(Matrix.GetElementAt((x+1, y ))) && !seen.Contains((x + 1, y)))
             {
                 seen.Add((x + 1, y));
                 queue.Enqueue((x + 1, y));

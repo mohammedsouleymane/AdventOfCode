@@ -10,7 +10,7 @@ public static class Day16
         directions = directions.Where(x => Degree90(dir, x)).ToList();
         directions.Add(dir);
         return directions
-            .Where(direction => Map.GetELementAt(current.Add(direction)) != '#')
+            .Where(direction => Map.GetElementAt(current.Add(direction)) != '#')
             .Select(direction => (current.Add(direction), direction)).ToList();
     }
 
@@ -26,7 +26,7 @@ public static class Day16
         SortedSet<(int p,(int i, int j) pos, (int y,int x) dir)> pqueue = []; 
         HashSet<(int, int)> visited = []; 
         pqueue.Add((0, Map.Find('S'), (0, 1))); 
-        while (Map.GetELementAt(pqueue.First().pos) != 'E' )
+        while (Map.GetElementAt(pqueue.First().pos) != 'E' )
         {
             var current = pqueue.First();
             pqueue.Remove(current);
@@ -47,7 +47,7 @@ public static class Day16
          if(Visited.GetValueOrDefault((current, dir), int.MaxValue) < cost) return; //if positions and direction combinations have a lower cost than the current cost return
          Visited[(current, dir)] = cost;
          path.Add(current);
-         if (cost == ShortestCost && Map.GetELementAt(current) == 'E')
+         if (cost == ShortestCost && Map.GetElementAt(current) == 'E')
              path.ToList().ForEach(x => Seats.Add(x));
          else if (cost < ShortestCost)
          {

@@ -13,7 +13,7 @@ public static class Day04
         {
             for (var j = 0; j < WordSearch.GetLength(1); j++)
             {
-                if (WordSearch.GetELementAt((i, j)) != 'X') continue;
+                if (WordSearch.GetElementAt((i, j)) != 'X') continue;
                 count += directions.Count(x => Find("X", (i, j), x, "XMAS",3));
             }
         }
@@ -30,7 +30,7 @@ public static class Day04
         {
             for (var j = 0; j < WordSearch.GetLength(1); j++)
             {
-                if (WordSearch.GetELementAt((i, j)) != 'M') continue;
+                if (WordSearch.GetElementAt((i, j)) != 'M') continue;
                 foreach (var direction in directions)
                 {
                     if (Find("M", (i, j), direction, "MAS", 2))

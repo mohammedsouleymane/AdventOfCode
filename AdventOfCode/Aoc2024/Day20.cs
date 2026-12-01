@@ -37,7 +37,7 @@ public static class Day20
             foreach (var (pos,dir) in Neighbors(current.pos))
             {
                 if (Cache.ContainsKey((pos, dir)) && Cache[(pos,dir)] < current.p + 1) continue; 
-                if(Map.GetELementAt(pos) != '#' && !visited.Contains(pos)) continue;
+                if(Map.GetElementAt(pos) != '#' && !visited.Contains(pos)) continue;
                 pqueue.Add((current.p + 1, pos));
             }
             visited.Add(current.pos);
@@ -59,7 +59,7 @@ public static class Day20
             foreach (var (pos, dir) in Neighbors(current.pos))
             {
                 if (visited.Contains(pos)) continue;
-                if (Map.GetELementAt(pos) == '#')
+                if (Map.GetElementAt(pos) == '#')
                 {
                     barriers.Add((current.p + 1, pos));
                     continue;

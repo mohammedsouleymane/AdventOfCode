@@ -27,7 +27,7 @@ public static class Day06
         while (Map.InBounds((position.Item1 + x, position.Item2 + y)))
         {
             position = (position.Item1 + x, position.Item2 + y);
-            if (Map.GetELementAt(position) == '#')
+            if (Map.GetElementAt(position) == '#')
             {
                 position = (position.Item1 - x , position.Item2 - y );
                 guard = ++guard % 4;

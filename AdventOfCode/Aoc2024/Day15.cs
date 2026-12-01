@@ -9,12 +9,12 @@ public static class Day15
     private static (int i, int j) Move((int i, int j) current, (int i, int j) direction)
     {
         (int i , int j) next = current.Add(direction);
-        if (_grid.GetELementAt(next) == '#')
+        if (_grid.GetElementAt(next) == '#')
             return current;
-        if (_grid.GetELementAt(next) != '.')
+        if (_grid.GetElementAt(next) != '.')
             Move(next, direction);
-        if (_grid.GetELementAt(next) != '.') return current;
-        _grid[next.i, next.j] = _grid.GetELementAt(current);
+        if (_grid.GetElementAt(next) != '.') return current;
+        _grid[next.i, next.j] = _grid.GetElementAt(current);
         _grid[current.i, current.j] = '.';
         return next;
     }
@@ -23,37 +23,37 @@ public static class Day15
     {
         (int i, int j) nl = left.Add(direction);
         (int i, int j) nr = right.Add(direction);
-        if (_grid.GetELementAt(nl) == '#' || _grid.GetELementAt(nr) == '#') return false;
-        if (_grid.GetELementAt(nl) == '[' && _grid.GetELementAt(nr) == ']')
+        if (_grid.GetElementAt(nl) == '#' || _grid.GetElementAt(nr) == '#') return false;
+        if (_grid.GetElementAt(nl) == '[' && _grid.GetElementAt(nr) == ']')
             return CanMove(nl, nr, direction);
-        if (_grid.GetELementAt(nl) == ']' && _grid.GetELementAt(nr) == '.')
+        if (_grid.GetElementAt(nl) == ']' && _grid.GetElementAt(nr) == '.')
             return CanMove(nl.Subtract((0,1)), nl,direction ) ;
-        if (_grid.GetELementAt(nl) == '.' && _grid.GetELementAt(nr) == '[')
+        if (_grid.GetElementAt(nl) == '.' && _grid.GetElementAt(nr) == '[')
             return CanMove(nr,nr.Add((0,1)),direction ) ;
-        if (_grid.GetELementAt(nl) == ']' && _grid.GetELementAt(nr) == '[')
+        if (_grid.GetElementAt(nl) == ']' && _grid.GetElementAt(nr) == '[')
             return  CanMove(nl.Subtract((0, 1)), nl, direction) && 
                     CanMove(nr, nr.Add((0, 1)),direction ) ;
-        return _grid.GetELementAt(nl) == '.' &&
-               _grid.GetELementAt(nr) == '.';
+        return _grid.GetElementAt(nl) == '.' &&
+               _grid.GetElementAt(nr) == '.';
     }
 
     private static void MoveBox((int i, int j) left, (int i, int j) right, (int i, int j) direction)
     {
         (int i, int j) nl = left.Add(direction);
         (int i, int j) nr = right.Add(direction);
-        if (_grid.GetELementAt(nl) == '#' || _grid.GetELementAt(nr) == '#') return;
-        if (_grid.GetELementAt(nl) == '[' && _grid.GetELementAt(nr) == ']')
+        if (_grid.GetElementAt(nl) == '#' || _grid.GetElementAt(nr) == '#') return;
+        if (_grid.GetElementAt(nl) == '[' && _grid.GetElementAt(nr) == ']')
             MoveBox(nl, nr,direction);
-        if (_grid.GetELementAt(nl) == ']' && _grid.GetELementAt(nr) == '.')
+        if (_grid.GetElementAt(nl) == ']' && _grid.GetElementAt(nr) == '.')
             MoveBox(nl.Subtract((0,1)), nl,direction ) ;
-        if (_grid.GetELementAt(nl) == '.' && _grid.GetELementAt(nr) == '[')
+        if (_grid.GetElementAt(nl) == '.' && _grid.GetElementAt(nr) == '[')
             MoveBox(nr,nr.Add((0,1)),direction ) ;
-        if (_grid.GetELementAt(nl) == ']' && _grid.GetELementAt(nr) == '[')
+        if (_grid.GetElementAt(nl) == ']' && _grid.GetElementAt(nr) == '[')
         {
             MoveBox(nl.Subtract((0, 1)), nl, direction);
             MoveBox(nr, nr.Add((0,1)), direction);
         }
-        if (_grid.GetELementAt(nl) != '.') return;
+        if (_grid.GetElementAt(nl) != '.') return;
         _grid[nl.i, nl.j] = '[';
         _grid[nr.i, nr.j] = ']';
         _grid[left.i, left.j] = '.';
@@ -62,14 +62,14 @@ public static class Day15
     private static (int i, int j) MoveVertical((int i, int j) current, (int i, int j) direction)
     {
         (int i , int j) next = current.Add(direction);
-        if (_grid.GetELementAt(next) == '#')
+        if (_grid.GetElementAt(next) == '#')
             return current;
-        if (_grid.GetELementAt(next) == '[' && CanMove(next,next.Add((0,1)), direction))
+        if (_grid.GetElementAt(next) == '[' && CanMove(next,next.Add((0,1)), direction))
             MoveBox(next, next.Add((0,1)), direction );
-        else if(_grid.GetELementAt(next) == ']' &&  CanMove(next.Subtract((0,1)),next, direction))
+        else if(_grid.GetElementAt(next) == ']' &&  CanMove(next.Subtract((0,1)),next, direction))
             MoveBox(next.Subtract((0,1)),next, direction);
-        if (_grid.GetELementAt(next) != '.') return current;
-        _grid[next.i, next.j] = _grid.GetELementAt(current);
+        if (_grid.GetElementAt(next) != '.') return current;
+        _grid[next.i, next.j] = _grid.GetElementAt(current);
         _grid[current.i, current.j] = '.';
         return next;
     }
