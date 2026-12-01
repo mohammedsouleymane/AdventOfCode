@@ -2,7 +2,7 @@
 
 <details>
 
-  <summary> 2026 </summary>
+  <summary>2026</summary>
 
   ### Solutions
   1.[Dusty Shed](./AdventOfCode/Aoc2026/Day01.cs#solution)
