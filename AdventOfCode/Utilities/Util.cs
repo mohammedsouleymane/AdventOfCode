@@ -142,5 +142,11 @@ public static class Util
 	}
 	
 	public static bool DigitsOnly(this string s) => s.All(char.IsDigit);
-	
+
+
+    public static Dictionary<TKey, List<TValue>> ToDictionary<TKey, TValue>(this IEnumerable<IGrouping<TKey, TValue>> groupings)
+    {
+        return groupings.ToDictionary(group => group.Key, group => group.ToList());
+    }
+
 }

@@ -6,3 +6,6 @@ Console.WriteLine("Hello, World!");
 
 Console.WriteLine(Day01.MostCommon);
 Console.WriteLine(Day01.LeastCommon);
+
+Console.WriteLine(Day02.Distance());
+Console.WriteLine(Day02.Rearrange());
