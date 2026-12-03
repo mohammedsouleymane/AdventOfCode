@@ -6,6 +6,10 @@
 
   ### Solutions
   1.[Dusty Shed](./AdventOfCode/Aoc2026/Day01.cs#solution)
+
+  2[Fulminating Farmland](./AdventOfCode/Aoc2026/Day02.cs#solution)
+
+  3.[Foggy Forest](./AdventOfCode/Aoc2026/Day03.cs#solution)
 </details>
 
 
