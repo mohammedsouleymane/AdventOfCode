@@ -3,7 +3,7 @@
     internal class Day02
     {
         private static readonly string Program = Util.ReadFile("/day02/input").First();
-        private static Dictionary<char, int> waypoints = new()
+        private static readonly Dictionary<char, int> waypoints = new()
             { { 'r', 0 }, { 'o', 1 }, { 'y', 2 }, { 'g', 3 },{ 'b', 4 }, { 'v',
                 5 } };
         public static int Distance()
