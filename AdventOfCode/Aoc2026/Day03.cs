@@ -16,7 +16,7 @@
             }
             return pairs;
         }
-
+        
         public static int Squares()
         {
             int squares = 0;
