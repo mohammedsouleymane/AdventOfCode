@@ -10,6 +10,8 @@
   2[Fulminating Farmland](./AdventOfCode/Aoc2026/Day02.cs#solution)
 
   3.[Foggy Forest](./AdventOfCode/Aoc2026/Day03.cs#solution)
+
+  4.[Perilous Pier](./AdventOfCode/Aoc2026/Day04.cs#solution)
 </details>
 
 
@@ -20,7 +22,7 @@
 
 
 
-  ### Solution
+  ### Solutions
   1.[Historian Hysteria](./AdventOfCode/Aoc2024/Day01.cs#solution)
 
   2.[Red-Nosed Reports](./AdventOfCode/Aoc2024/Day02.cs#solution)
@@ -65,7 +67,7 @@
   
   <summary>2023</summary>
  
-  ### Solution
+  ### Solutions
   1.[Trebuchet](./AdventOfCode/Aoc2023/Day01.cs#solution)
 
   2.[Cube Conundrum](./AdventOfCode/Aoc2023/Day02.cs#solution)
@@ -100,7 +102,7 @@
 <details>
   <summary>2022</summary>
 
-  ### Solution
+  ### Solutions
 
   1.[Calorie Counting](./AdventOfCode/Aoc2022/Day01.cs#solution)
 
@@ -134,7 +136,7 @@
   
   <summary>2015</summary>
  
-  ### Puzzle
+  ### Solutions
   2.[I Was Told There Would Be No Math](./AdventOfCode/Aoc2015/Day02.cs#solution)
 
   3.[Perfectly Spherical Houses in a Vacuum](./AdventOfCode/Aoc2015/Day03.cs#solution)
