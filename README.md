@@ -12,6 +12,8 @@
   3.[Foggy Forest](./AdventOfCode/Aoc2026/Day03.cs#solution)
 
   4.[Perilous Pier](./AdventOfCode/Aoc2026/Day04.cs#solution)
+
+  5.[Rhythmic Factory](./AdventOfCode/Aoc2026/Day05.cs#solution)
 </details>
 
 
