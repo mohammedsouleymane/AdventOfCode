@@ -13,5 +13,8 @@ Console.WriteLine("Hello, World!");
 //Console.WriteLine(Day03.Squares());
 //Console.WriteLine(Day03.RotatedSquares());
 
-Console.WriteLine(Day04.FewestInstructions());
-Console.WriteLine(Day04.FewestInstructionsOneBarcode());
+//Console.WriteLine(Day04.FewestInstructions());
+//Console.WriteLine(Day04.FewestInstructionsOneBarcode());
+
+//Console.WriteLine(Day05.MaxThreePresses());
+//Console.WriteLine(Day05.AnyAmountOfPresses());
