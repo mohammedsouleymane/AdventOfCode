@@ -10,52 +10,17 @@ namespace Aoc2026
     {
         private static readonly List<string> Locations = Util.ReadFile("/day07/input");
 
-        private static void FindAllConnectionsToX()
+           
+        public static int FindX()
         {
-            HashSet<string> known = ["X"];
-            var c = 0;
-
-            while (known.Count != c)
-            {
-                c = known.Count;
-                foreach (var line in Locations)
-                {
-                    if(known.Where(x => line.Contains(x)).Any())
-                    {
-                        var parts = line.Split("is ");
-                        if (line.Contains("at"))
-                        {
-                            var coords = parts[1][3..].Split(",");
-                            known.Add(parts[0].Trim());
-                        }
-                        else if (line.Contains("between"))
-                        {
-                            var betweenParts = parts[1].Replace("between ", "").Split(" and ");
-                            known.Add(parts[0].Trim());
-                            known.Add(betweenParts[0]);
-                            known.Add(betweenParts[1]);
-                        }
-                        else if (line.Contains("from"))
-                        {
-                            var fromParts = parts[1].Split(" from ");
-                            known.Add(parts[0].Trim());
-                            known.Add(fromParts[1].Trim());
-                        }
-                    }
-
-                   
-                }
-               
-            }
-            
+            // Z3
+            return default;
         }
-
-        public static (int,int) ParseLocations()
+        public static (int,int) FindShovel()
         {
             Dictionary<string, (int,int)> known = [];
             Dictionary<string, (string,string)> between = [];
             Dictionary<(string,string), (int, int)> from = [];
-            FindAllConnectionsToX();
             foreach (var line in Locations)
             {
                 var parts = line.Split("is ");
@@ -80,7 +45,7 @@ namespace Aoc2026
             }
 
             var cc = known.Count;
-            while (!known.ContainsKey("X"))
+            while (!known.ContainsKey("SHOVEL"))
             {
                 List<string> bRemove = [];
                 foreach (var item in between)
@@ -120,16 +85,9 @@ namespace Aoc2026
                     from.Remove(item);
                 }
 
-                if (known.Count == cc)
-                {
-                    var llll = known.OrderBy(x=> x.Key);
-                    Console.WriteLine("Stuck");
-                    break;
-                }
-
-                cc = known.Count;
+          
             }
-            return known["X"];
+            return known["SHOVEL"];
         }
     }
 }

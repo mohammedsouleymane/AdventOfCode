@@ -149,4 +149,14 @@ public static class Util
         return groupings.ToDictionary(group => group.Key, group => group.ToList());
     }
 
+	public static int ManhattanDistance((int x, int y) a, (int x, int y) b)
+    {
+        return Math.Abs(a.x - b.x) + Math.Abs(a.y - b.y);
+    }
+
+	public static double EuclideanDistance((double x, double y) a, (double x, double y) b)
+    {
+        return Math.Sqrt(Math.Pow(a.x - b.x, 2) + Math.Pow(a.y - b.y, 2));
+    }
+
 }

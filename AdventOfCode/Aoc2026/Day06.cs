@@ -66,9 +66,9 @@
             {
                 for (int j = 0; j < 100; j++)
                 {
-                    if (ManhattanDistance((i, j), one) == distance1 && 
-                        ManhattanDistance((i, j), two) == distance2 && 
-                        ManhattanDistance((i, j), three) == distance3)
+                    if (Util.ManhattanDistance((i, j), one) == distance1 && 
+                        Util.ManhattanDistance((i, j), two) == distance2 && 
+                        Util.ManhattanDistance((i, j), three) == distance3)
                     {
                         possibleCoor.Add((i, j));
                     }
@@ -80,16 +80,11 @@
 
             return (-1, -1);
         }
-
-        private static int ManhattanDistance((int x, int y) a, (int x, int y) b)
-        {
-            return Math.Abs(a.x - b.x) + Math.Abs(a.y - b.y);
-        }
         private static int Dijkstra(Dictionary<string, HashSet<string>> graph, string start, string end)
         {
 
-            SortedSet<(int, string)> queue = new();
-            HashSet<string> visited = new();
+            SortedSet<(int, string)> queue = [];
+            HashSet<string> visited = [];
 
             queue.Add((0, start));
             if (start == end)

@@ -18,3 +18,15 @@ Console.WriteLine("Hello, World!");
 
 //Console.WriteLine(Day05.MaxThreePresses());
 //Console.WriteLine(Day05.AnyAmountOfPresses());
+
+//Console.WriteLine(Day06.CentralLight());
+//Console.WriteLine(Day06.Coordinates());
+
+//Console.WriteLine(Day07.FindShovel());
+
+//Console.WriteLine(Day08.Password());
+//Console.WriteLine(Day08.UpdatePassword());
+
+//Console.WriteLine(Day09.Deduce());
+//Console.WriteLine(Day10.MinimumInstructions());
+//Console.WriteLine(Day10.BroadcastMode());
