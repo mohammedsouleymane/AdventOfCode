@@ -9,7 +9,7 @@ namespace Aoc2026
     internal class Day10
     {
         private static readonly List<List<string>> Regions = Util.ReadFile("/day10/input").SplitToChucks("");
-        private static List<(int,int)> Find(char[,] matrix, char element)
+        private static List<(int, int)> Find(char[,] matrix, char element)
         {
             var coordinates = new List<(int, int)>();
             for (var i = 0; i < matrix.GetLength(0); i++)
@@ -51,7 +51,7 @@ namespace Aoc2026
                 var matrix = region.ToCharMatrix();
                 var starts = Find(matrix, 'S');
                 var ends = Find(matrix, '@');
-   
+
                 minimum *= Astar(matrix, ends, starts);
             }
             return minimum;
@@ -59,8 +59,8 @@ namespace Aoc2026
 
         private static int Dijkstra(char[,] graph, (int i, int j) start, (int i, int j) end)
         {
-            var directions = new List<(int, int)> { (1, 0),(0, 1), (-1, 0), (0, -1) };
-            SortedSet<(int, (int i,int j))> queue = [];
+            var directions = new List<(int, int)> { (1, 0), (0, 1), (-1, 0), (0, -1) };
+            SortedSet<(int, (int i, int j))> queue = [];
             HashSet<(int i, int j)> visited = [];
 
             queue.Add((0, start));
@@ -81,7 +81,7 @@ namespace Aoc2026
                 foreach (var neighbour in neighbours)
                 {
                     if (visited.Contains(neighbour) || !graph.InBounds(neighbour) || graph.GetElementAt(neighbour) == '#')
-                        continue;   
+                        continue;
                     queue.Add((cost + 1, neighbour));
                 }
                 start = curr;
@@ -100,11 +100,12 @@ namespace Aoc2026
             var directions = new List<(int, int)> { (0, 1), (1, 0), (0, -1), (-1, 0) };
             PriorityQueue<List<(int i, int j)>, (int f, int h)> pq = new();
             HashSet<string> visited = [];
+            Dictionary<string, int> done = [];
 
             var h = starts.Zip(ends).Max(x => Util.ManhattanDistance(x.First, x.Second));
 
             pq.Enqueue(starts, (h, h));
-        
+
 
 
             while (true)
@@ -114,10 +115,16 @@ namespace Aoc2026
                 if (curr.Zip(ends).All(x => x.First == x.Second))
                     return cost.f - cost.h;
 
-                visited.Add(curr.ToStr());
+                //visited.Add(curr.ToStr());
+                if (done.ContainsKey(curr.ToStr()) && done[curr.ToStr()] <= cost.f)
+                    continue;
+                else if (done.ContainsKey(curr.ToStr()))
+                    done[curr.ToStr()] = cost.f;
+                else
+                    done.Add(curr.ToStr(), cost.f);
 
 
-             
+
                 foreach (var dir in directions)
                 {
                     List<(int i, int j)> newCurr = [];
@@ -130,14 +137,20 @@ namespace Aoc2026
                             newCurr.Add(newPoint);
 
                     }
-                    
-                    if (visited.Contains(newCurr.ToStr()))
+
+                    //if (visited.Contains(newCurr.ToStr()))
+                    //    continue;
+                    h = newCurr.Zip(ends).Max(x => Util.ManhattanDistance(x.First, x.Second));
+                    var newF = (cost.f - cost.h + 1 + h);
+                    if (done.ContainsKey(newCurr.ToStr()) && done[newCurr.ToStr()] <= newF)
                         continue;
-                    h = newCurr.Zip(ends).Max(x=> Util.ManhattanDistance(x.First, x.Second));
+                    else if (done.ContainsKey(newCurr.ToStr()))
+                        done[newCurr.ToStr()] = newF;
+                    //h = newCurr.Zip(ends).Max(x=> Util.ManhattanDistance(x.First, x.Second));
                     pq.Enqueue(newCurr, (cost.f - cost.h + 1 + h, h));
                 }
 
-      
+
 
             }
 
